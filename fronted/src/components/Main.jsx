@@ -3,7 +3,7 @@ import Header from "./main-components/Header.main";
 import TeamMemCard from "./main-components/TeamMemberCard.main";
 import ProjectCard from "./main-components/ProjectCard.main";
 
-const Main = (props) => {
+const Main = ({TMdata,Proj_data}) => {
   return (
     <>
       {/* <!-- Main Content --> */}
@@ -13,7 +13,7 @@ const Main = (props) => {
         <section className="mt-8">
           <h2 className="text-xl font-semibold mb-4">Team Members</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {props.TMdata.map((val,idx)=>{
+            { TMdata.map((val,idx)=>{
               return  <TeamMemCard key={idx} data={val}/>
             })}
 {/*            

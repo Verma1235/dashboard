@@ -1,6 +1,6 @@
 import React from "react";
 
-const Rightsidebar = () => {
+const Rightsidebar = ({data}) => {
   return (
     <>
       {/* <!-- Right Sidebar --> */}
@@ -8,14 +8,17 @@ const Rightsidebar = () => {
         <div>
           <div className="flex flex-col items-center text-center">
             <div className="w-20 h-20 bg-indigo-200 dark:bg-indigo-700 rounded-full flex items-center justify-center">
-              <i className="fa-solid fa-user text-indigo-700 dark:text-indigo-200 text-3xl"></i>
+              <img
+            src={data[0]?.img}
+            className="w-20 h-20 rounded-full object-cover"
+          ></img>
             </div>
-            <h3 className="font-semibold mt-3">Genesis Emmerich</h3>
+            <h3 className="font-semibold mt-3">{data[0]?.name}</h3>
             <p className="text-sm text-gray-500 dark:text-gray-400">
-              UI/UX Designer
+              {data[0]?.role}
             </p>
             <p className="text-xs text-gray-400 mt-1">
-              75% completed your profile
+              {data[0]?.profileSetup}% completed your profile
             </p>
           </div>
 

@@ -3,7 +3,7 @@ import React from "react";
 const TeamMemCard = (props) => {
   return (
     <>
-      <div className="bg-white dark:bg-gray-800 rounded-xl shadow p-4 flex flex-col items-center">
+      <div className="bg-white dark:bg-gray-800 rounded-xl shadow p-4 flex flex-col items-center ">
         <div className="w-16 h-16 bg-gray-200 dark:bg-gray-700 rounded-full flex items-center justify-center mb-3">
           {/* <i className="fa-solid fa-user text-gray-500 text-2xl dark:text-gray-300"></i> */}
           <img

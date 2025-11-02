@@ -1,6 +1,4 @@
 import { useEffect, useState } from "react";
-import reactLogo from "./assets/react.svg";
-import viteLogo from "/vite.svg";
 import "./App.css";
 import Header from "./components/Header";
 import Main from "./components/Main";
@@ -10,7 +8,10 @@ import Leftsidebar from "./components/Leftsidebar";
 function App() {
   const [SideBarOptList, setSideBarOptList] = useState([]);
   const [TeamMdata, setTeamMdata] = useState([]);
+  const [RightUserData, setRightUserData] = useState([]);
   const [mode, setmode] = useState(true);
+  const [projectsData, setprojectsData] = useState([]);
+
   let sortname = "TechQv";
   let fullName = "Tech Quantum verma";
 
@@ -137,31 +138,86 @@ function App() {
       },
     ];
     setTeamMdata(teamMembers);
-  }, []);
+    // logined user
+    const userData = [
+      {
+        name: "Dinesh verma",
+        role: "Backend + Fronted Engineer",
+        profileSetup: 50,
+        img: "https://randomuser.me/api/portraits/men/46.jpg",
+      },
+    ];
+    setRightUserData(userData);
+    // project data
+    const Projects = [
+      {
+        projectName: "Graphic Design",
+        level: 0,
+        Tot_tasks: 15,
+        Com_tasks: 5,
+        Task_ass_Id: "",
+      },
+      {
+        projectName: "Graphic Design",
+        level: 0,
+        Tot_tasks: 15,
+        Com_tasks: 5,
+        Task_ass_Id: "",
+      },
+      {
+        projectName: "Graphic Design",
+        level: 0,
+        Tot_tasks: 15,
+        Com_tasks: 5,
+        Task_ass_Id: "",
+      },
+      {
+        projectName: "Graphic Design",
+        level: 0,
+        Tot_tasks: 15,
+        Com_tasks: 5,
+        Task_ass_Id: "",
+      },
+      {
+        projectName: "Graphic Design",
+        level: 0,
+        Tot_tasks: 15,
+        Com_tasks: 5,
+        Task_ass_Id: "",
+      },
+    ];
 
+    setprojectsData(Projects);
+  }, []);
 
   // dark mode apply property
   useEffect(() => {
-      document.querySelector("html").style.transition="0.5s all";
-    if (mode) { document.querySelector("html").classList.add("dark");}
-     else {
-      document.querySelector("html").classList.remove("dark"); }
+    document.querySelector("html").style.transition = "0.5s all";
+    if (mode) {
+      document.querySelector("html").classList.add("dark");
+    } else {
+      document.querySelector("html").classList.remove("dark");
+    }
   }, [mode]);
 
-// dark mode toggle 
-  function changeMode(){
+  // dark mode toggle
+  function changeMode() {
     setmode(!mode);
   }
-
 
   // return all components
   return (
     <>
       <Header title={fullName} />
       <div className="flex flex-1 flex-col md:flex-row">
-        <Leftsidebar title={sortname} optdata={SideBarOptList}  changeMode={changeMode} mode={mode}/>
-        <Main TMdata={TeamMdata} />
-        <Rightsidebar />
+        <Leftsidebar
+          title={sortname}
+          optdata={SideBarOptList}
+          changeMode={changeMode}
+          mode={mode}
+        />
+        <Main TMdata={TeamMdata}  Proj_data={projectsData}/>
+        <Rightsidebar data={RightUserData} />
       </div>
     </>
   );
